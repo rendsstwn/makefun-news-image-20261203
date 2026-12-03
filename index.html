@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The World in One Day — Thursday 3 December 2026</title>
+<style>
+/* Editorial spread composition: masthead hero, dense support zones, one map. */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --paper: #f6efdc; --paper2: #efe6c8; --ink: #141210; --red: #8b1a1a;
+  --navy: #1b2a4a; --navy2: #24365e; --sea: #cfe0e8; --land: #e3d3a4;
+  --serif: "DejaVu Serif", serif; --sans: "DejaVu Sans", sans-serif;
+}
+html, body { background: #d8cfb4; }
+body { width: 1024px; font-family: var(--sans); color: var(--ink); }
+.canvas {
+  width: 1024px; height: 1024px; overflow: hidden;
+  background: linear-gradient(180deg, var(--paper) 0%, #f3ead0 55%, var(--paper2) 100%);
+  padding: 6px 12px 2px; display: flex; flex-direction: column;
+}
+/* ---------- masthead ---------- */
+.canvas > * { flex-shrink: 0; }
+.rule-red { height: 3px; background: var(--red); }
+.rule-black { height: 2px; background: var(--ink); margin-top: 3px; }
+.rule-thin { height: 1px; background: var(--ink); margin: 2px 0 0; }
+h1.mast {
+  font-family: var(--serif); font-weight: 900; font-size: 47px; line-height: 1.02;
+  text-align: center; letter-spacing: 1px; color: var(--ink); margin-top: 3px;
+}
+.subline {
+  text-align: center; font-size: 14px; font-weight: bold; letter-spacing: 1.2px;
+  margin: 2px 0 3px; font-family: var(--sans);
+}
+.subline b { color: var(--red); }
+.chips {
+  text-align: center; font-size: 12px; font-weight: bold; letter-spacing: .4px;
+  padding: 2px 0; border-bottom: 1px solid var(--ink);
+}
+.chips span { color: var(--red); }
+.timeline {
+  font-size: 11.5px; line-height: 1.35; padding: 1px 0 2px; border-bottom: 2px solid var(--ink);
+  white-space: nowrap; overflow: hidden;
+}
+.timeline b { color: var(--red); letter-spacing: .6px; }
+.timeline i { font-style: normal; font-weight: bold; }
+/* ---------- stat strip ---------- */
+.stats {
+  display: flex; background: var(--navy); color: #fff; margin: 4px 0 5px;
+  border: 1px solid var(--navy);
+}
+.stat { flex: 1; text-align: center; padding: 3px 2px 2px; border-left: 1px solid #ffffff33; }
+.stat:first-child { border-left: none; }
+.stat .n { font-family: var(--serif); font-weight: 900; font-size: 23px; line-height: 1; }
+.stat .l { font-size: 10px; font-weight: bold; letter-spacing: 1px; margin-top: 2px; color: #d7deee; }
+/* ---------- leads ---------- */
+.leads { display: flex; gap: 10px; }
+.lead { flex: 1; border-bottom: 2px solid var(--ink); padding-bottom: 2px; }
+.lead svg.scene { width: 100%; height: 66px; display: block; }
+.kicker { font-size: 11.5px; font-weight: bold; letter-spacing: .8px; margin-top: 2px; }
+.kicker .num { color: var(--red); }
+.lead h2 {
+  font-family: var(--serif); font-weight: 900; font-size: 18.5px; line-height: 1.08;
+  margin: 2px 0 3px; text-transform: uppercase;
+}
+.lead p.body { font-size: 11.5px; line-height: 1.28; }
+.lead p.why { font-size: 11px; line-height: 1.25; margin-top: 2px; }
+.lead p.why b { color: var(--red); }
+.lead p.statline { font-size: 11px; font-weight: bold; color: var(--red); letter-spacing: .4px; margin-top: 3px; }
+.tag {
+  display: inline-block; font-size: 9.5px; font-weight: bold; letter-spacing: 1px;
+  color: #fff; background: var(--navy); padding: 1px 5px; margin-top: 2px;
+}
+.tag.claim { background: var(--red); }
+/* ---------- section headers ---------- */
+.sect {
+  font-family: var(--serif); font-weight: 900; font-size: 14px; letter-spacing: .4px;
+  border-bottom: 2px solid var(--ink); padding: 3px 0 2px; margin-top: 0;
+}
+.sect span { color: var(--red); }
+/* ---------- grid 4-15 ---------- */
+.grid { display: flex; gap: 0 14px; }
+.gcol { flex: 1; }
+.grow { display: flex; gap: 6px; padding: 2px 0 1px; border-bottom: 1px solid #00000022; align-items: flex-start; }
+.grow .ic { flex: 0 0 20px; width: 20px; height: 20px; background: var(--navy); margin-top: 1px; }
+.grow .ic svg { display: block; }
+.grow .tx { flex: 1; min-width: 0; }
+.grow h3 { font-size: 12.5px; font-weight: bold; line-height: 1.15; text-transform: uppercase; }
+.grow p { font-size: 11px; line-height: 1.25; }
+.grow .tg { flex: 0 0 auto; font-size: 9px; font-weight: bold; letter-spacing: .6px; color: var(--navy); margin-top: 2px; }
+.grow .tg.claim { color: var(--red); }
+/* ---------- map ---------- */
+.mapwrap { background: var(--sea); border: 1px solid #9db8c4; margin-top: 2px; }
+.mapwrap svg { display: block; width: 100%; height: 58px; }
+.mapcap { font-size: 11px; padding: 1px 4px 2px; text-align: center; }
+.mapcap b { color: var(--red); }
+/* ---------- list 16-50 ---------- */
+.list { display: flex; gap: 0 16px; margin-top: 2px; }
+.lcol { flex: 1; }
+.lcol div { font-size: 11px; line-height: 1.15; padding: 0.5px 0; border-bottom: 1px dotted #00000022; white-space: nowrap; overflow: hidden; }
+.lcol b { color: var(--red); }
+/* ---------- footer ---------- */
+.foot { border-top: 2px solid var(--ink); margin-top: 2px; padding-top: 1px; }
+.foot .dc { font-size: 11px; line-height: 1.3; }
+.foot .dc b { color: var(--red); letter-spacing: .6px; }
+.foot .src { font-size: 9.5px; line-height: 1.3; color: #4a4436; margin-top: 2px; }
+</style>
+</head>
+<body>
+<div class="canvas">
+
+  <div class="rule-red"></div>
+  <h1 class="mast">THE WORLD IN ONE DAY</h1>
+  <div class="subline">THURSDAY 3 DECEMBER 2026 &nbsp;·&nbsp; <b>50 STORIES</b> &nbsp;·&nbsp; 8 REGIONS &nbsp;·&nbsp; ONE DAY, ONE PAGE</div>
+  <div class="rule-black"></div>
+  <div class="rule-thin"></div>
+  <div class="chips">EUROPE <span>10</span> &nbsp;·&nbsp; MIDDLE EAST <span>8</span> &nbsp;·&nbsp; ASIA-PACIFIC <span>6</span> &nbsp;·&nbsp; NORTH AMERICA <span>9</span> &nbsp;·&nbsp; AFRICA <span>7</span> &nbsp;·&nbsp; LATIN AMERICA <span>2</span> &nbsp;·&nbsp; OCEANIA <span>3</span> &nbsp;·&nbsp; GLOBAL <span>5</span></div>
+  <div class="timeline"><b>THE DAY IN UTC</b> &nbsp; <i>01:43</i> Crude up, gold $3,700 &nbsp;·&nbsp; <i>02:20</i> M5.3 quake &nbsp;·&nbsp; <i>10:00</i> Sensex −263 &nbsp;·&nbsp; <i>10:30</i> Bitcoin −10% &nbsp;·&nbsp; <i>15:00</i> Huang testifies &nbsp;·&nbsp; <i>20:14</i> Clipper flyby</div>
+
+  <div class="stats">
+    <div class="stat"><div class="n">50</div><div class="l">STORIES</div></div>
+    <div class="stat"><div class="n">25</div><div class="l">KILLED IN UKRAINE STRIKES</div></div>
+    <div class="stat"><div class="n">5,366</div><div class="l">NEPAL FLOOD DEAD</div></div>
+    <div class="stat"><div class="n">81–25</div><div class="l">BOUGAINVILLE VOTE</div></div>
+    <div class="stat"><div class="n">$3,700</div><div class="l">GOLD PER OUNCE</div></div>
+  </div>
+
+  <div class="leads">
+    <!-- LEAD 1: Europa Clipper -->
+    <div class="lead">
+      <svg class="scene" viewBox="0 0 320 96" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <radialGradient id="sun" cx="82%" cy="18%" r="60%"><stop offset="0%" stop-color="#fff3c4"/><stop offset="35%" stop-color="#f7c948"/><stop offset="100%" stop-color="#f7c948" stop-opacity="0"/></radialGradient>
+          <linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0b1026"/><stop offset="100%" stop-color="#1b2a4a"/></linearGradient>
+          <radialGradient id="earth" cx="30%" cy="118%" r="75%"><stop offset="0%" stop-color="#7ec8e3"/><stop offset="55%" stop-color="#2f6fb2"/><stop offset="100%" stop-color="#123a6b"/></radialGradient>
+        </defs>
+        <rect width="320" height="96" fill="url(#sky1)"/>
+        <rect width="320" height="96" fill="url(#sun)"/>
+        <g fill="#fff"><circle cx="20" cy="14" r="1.4"/><circle cx="60" cy="26" r="1"/><circle cx="110" cy="10" r="1.3"/><circle cx="150" cy="22" r="1"/><circle cx="200" cy="12" r="1.5"/><circle cx="240" cy="28" r="1"/><circle cx="285" cy="8" r="1.2"/><circle cx="305" cy="40" r="1"/><circle cx="90" cy="40" r="1"/><circle cx="170" cy="42" r="1.1"/></g>
+        <circle cx="96" cy="118" r="86" fill="url(#earth)"/>
+        <path d="M40,86 Q70,66 96,84 Q120,66 150,80" stroke="#8fd0a8" stroke-width="5" fill="none" opacity=".8"/>
+        <path d="M30,92 Q80,78 140,90" stroke="#cfe8d8" stroke-width="3" fill="none" opacity=".55"/>
+        <g transform="translate(196,34) rotate(-18)">
+          <rect x="-46" y="-6" width="34" height="12" fill="#2b3a67" stroke="#8fa8d8" stroke-width="1"/>
+          <rect x="12" y="-6" width="34" height="12" fill="#2b3a67" stroke="#8fa8d8" stroke-width="1"/>
+          <rect x="-12" y="-8" width="24" height="16" rx="2" fill="#d8dee9" stroke="#5a6b8a" stroke-width="1"/>
+          <circle cx="0" cy="0" r="4" fill="#f7c948"/>
+          <line x1="-46" y1="0" x2="-12" y2="0" stroke="#8fa8d8" stroke-width="2"/>
+          <line x1="12" y1="0" x2="46" y2="0" stroke="#8fa8d8" stroke-width="2"/>
+        </g>
+        <path d="M150,52 Q196,40 232,30" stroke="#f7c948" stroke-width="1.4" stroke-dasharray="4 3" fill="none" opacity=".9"/>
+      </svg>
+      <div class="kicker"><span class="num">1.</span> ABOVE THE ATLANTIC · 20:14 UTC</div>
+      <h2>Clipper swings past Earth for Jupiter</h2>
+      <p class="body">NASA&rsquo;s Europa Clipper passes 3,140–3,450&nbsp;km above the Atlantic, its last gravity assist to Jupiter. All nine instruments are on; the magnetometer is calibrated against Earth.</p>
+      <p class="why"><b>WHY IT MATTERS:</b> The last free push to Jupiter — and the only full instrument rehearsal before Europa.</p>
+      <p class="statline">3,140 KM &nbsp;·&nbsp; 9 INSTRUMENTS &nbsp;·&nbsp; APRIL 2030</p>
+      <span class="tag">OFFICIAL</span>
+    </div>
+    <!-- LEAD 2: Kyiv -->
+    <div class="lead">
+      <svg class="scene" viewBox="0 0 320 96" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3a1f2b"/><stop offset="55%" stop-color="#8b3a1a"/><stop offset="100%" stop-color="#e8a34c"/></linearGradient>
+          <radialGradient id="fire" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ffd76a"/><stop offset="45%" stop-color="#ff7a1a"/><stop offset="100%" stop-color="#ff7a1a" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="320" height="96" fill="url(#sky2)"/>
+        <circle cx="268" cy="20" r="16" fill="url(#fire)"/>
+        <circle cx="268" cy="20" r="7" fill="#fff3c4"/>
+        <g fill="#1a1214">
+          <rect x="0" y="58" width="34" height="38"/><rect x="38" y="46" width="26" height="50"/><rect x="68" y="62" width="30" height="34"/><rect x="102" y="40" width="24" height="56"/><rect x="130" y="56" width="34" height="40"/><rect x="168" y="48" width="26" height="48"/><rect x="198" y="64" width="30" height="32"/><rect x="232" y="52" width="28" height="44"/><rect x="264" y="60" width="28" height="36"/><rect x="296" y="50" width="24" height="46"/>
+        </g>
+        <g fill="#ffd76a"><rect x="44" y="54" width="4" height="5"/><rect x="52" y="66" width="4" height="5"/><rect x="108" y="48" width="4" height="5"/><rect x="116" y="60" width="4" height="5"/><rect x="174" y="56" width="4" height="5"/><rect x="238" y="60" width="4" height="5"/><rect x="272" y="68" width="4" height="5"/><rect x="302" y="58" width="4" height="5"/></g>
+        <path d="M108,40 Q100,22 112,8 Q122,22 114,40" fill="#5a4a42" opacity=".85"/>
+        <path d="M238,52 Q232,34 242,20 Q250,34 244,52" fill="#5a4a42" opacity=".85"/>
+      </svg>
+      <div class="kicker"><span class="num">2.</span> KYIV</div>
+      <h2>25 killed as strikes hit Kyiv embassy</h2>
+      <p class="body">Russian strikes kill at least 25 across Ukraine and injure 90+; the German embassy in Kyiv is damaged a day after Britain&rsquo;s ambassador&rsquo;s residence was hit.</p>
+      <p class="why"><b>WHY IT MATTERS:</b> Diplomatic missions are now in the line of fire as NATO meets in Brussels.</p>
+      <p class="statline">25 KILLED &nbsp;·&nbsp; 90+ HURT &nbsp;·&nbsp; GERMAN EMBASSY HIT</p>
+      <span class="tag">REPORTED</span>
+    </div>
+    <!-- LEAD 3: Epstein bill -->
+    <div class="lead">
+      <svg class="scene" viewBox="0 0 320 96" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="sky3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#101d3a"/><stop offset="100%" stop-color="#2c4a7c"/></linearGradient>
+          <linearGradient id="marble" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f2ead6"/><stop offset="100%" stop-color="#cfc0a0"/></linearGradient>
+        </defs>
+        <rect width="320" height="96" fill="url(#sky3)"/>
+        <g fill="#fff"><circle cx="24" cy="16" r="1.3"/><circle cx="70" cy="10" r="1"/><circle cx="120" cy="18" r="1.2"/><circle cx="180" cy="10" r="1"/><circle cx="230" cy="16" r="1.3"/><circle cx="292" cy="12" r="1"/><circle cx="300" cy="34" r="1.1"/></g>
+        <g>
+          <rect x="40" y="82" width="240" height="14" fill="url(#marble)"/>
+          <rect x="52" y="74" width="216" height="8" fill="#e6dcc2"/>
+          <g fill="#efe7cf">
+            <rect x="62" y="40" width="10" height="34"/><rect x="86" y="40" width="10" height="34"/><rect x="110" y="40" width="10" height="34"/><rect x="134" y="40" width="10" height="34"/><rect x="176" y="40" width="10" height="34"/><rect x="200" y="40" width="10" height="34"/><rect x="224" y="40" width="10" height="34"/><rect x="248" y="40" width="10" height="34"/>
+          </g>
+          <rect x="56" y="34" width="208" height="6" fill="#efe7cf"/>
+          <path d="M160,6 L196,34 L124,34 Z" fill="#efe7cf"/>
+          <rect x="156" y="0" width="8" height="8" fill="#d8cba6"/>
+          <rect x="146" y="34" width="28" height="40" fill="#2b3a5e"/>
+          <rect x="150" y="38" width="20" height="30" fill="#3a4f78"/>
+        </g>
+        <g fill="#ffd76a" opacity=".9"><rect x="20" y="86" width="3" height="3"/><rect x="296" y="86" width="3" height="3"/></g>
+      </svg>
+      <div class="kicker"><span class="num">3.</span> WASHINGTON</div>
+      <h2>Senate clears Epstein files bill</h2>
+      <p class="body">The Senate passes the Epstein Files Transparency Act II unanimously, a day after the House voted 419–4. The bill now goes to President Trump.</p>
+      <p class="why"><b>WHY IT MATTERS:</b> Congress forces open the files after years of pressure.</p>
+      <p class="statline">419–4 HOUSE &nbsp;·&nbsp; UNANIMOUS SENATE</p>
+      <span class="tag">OFFICIAL</span>
+    </div>
+  </div>
+
+  <div class="sect">THE DAY IN TWELVE <span>— STORIES 4–15</span></div>
+  <div class="grid">
+    <div class="gcol">
+      <div class="grow"><div class="ic"><svg width="20" height="20" viewBox="0 0 20 20"><polygon points="10,2 12,8 18,8 13,11.5 15,17 10,13.5 5,17 7,11.5 2,8 8,8" fill="#fff"/></svg></div><div class="tx"><h3>4. USA — Huang faces Senate on China chips</h3><p>Nvidia chief admits chips reached China despite export curbs.</p></div><div class="tg">REPORTED</div></div>
+      <div class="grow"><div class="ic"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M10 2 L12 8 L18 8 L13 12 L15 18 L10 14 L5 18 L7 12 L2 8 L8 8 Z" fill="#ff5a3c"/></svg></div><div class="tx"><h3>5. Riyadh — Houthi missile debris hurts 4</h3><p>Debris from an intercepted Houthi missile wounds four in Riyadh.</p></div><div class="tg">REPORTED</div></div>
+      <div class="grow"><div class="ic"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 14 Q10 4 17 14 Z" fill="#fff"/><circle cx="10" cy="12" r="2" fill="#1b2a4a"/></svg></div><div class="tx"><h3>6. Mauritania — Boat sinks, 100+ feared dead</h3><p>Migrant boat sinks off Mauritania; more than 100 people feared dead.</p></div><div class="tg">REPORTED</div></div>
+      <div class="grow"><div class="ic"><svg width="20" height="20" viewBox="0 0 20 20"><rect x="8" y="2" width="4" height="16" fill="#fff"/><rect x="2" y="8" width="16" height="4" fill="#fff"/></svg></div><div class="tx"><h3>7. Brussels — Rubio: war could spread</h3><p>US secretary warns Ukraine war risks widening as NATO ministers meet.</p></div><div class="tg">OFFICIAL</div></div>
+      <div class="grow"><div class="ic"><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="none" stroke="#fff" stroke-width="2"/><path d="M10 5 L10 10 L14 12" stroke="#fff" stroke-width="2" fill="none"/></svg></div><div class="tx"><h3>8. Tehran — Iran vows to break blockade</h3><p>Leaders pledge to break the US naval blockade as inflation hits 85.8%.</p></div><div class="tg">REPORTED</div></div>
+      <div class="grow"><div class="ic"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M2 16 L8 6 L12 12 L16 4 L18 16 Z" fill="#fff"/></svg></div><div class="tx"><h3>9. Kathmandu — Nepal flood toll nearly doubles</h3><p>August flood dead now 5,366 as the missing are declared dead.</p></div><div class="tg">OFFICIAL</div></div>
+    </div>
+    <div class="gcol">
+      <div class="grow"><div class="ic"><svg width="20" height="20" viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" fill="none" stroke="#fff" stroke-width="2"/><path d="M6 10 L9 13 L14 6" stroke="#fff" stroke-width="2" fill="none"/></svg></div><div class="tx"><h3>10. Port Moresby — Bougainville bid rejected</h3><p>PNG votes 81–25 against independence; 2019 vote was 97.7% yes.</p></div><div class="tg">OFFICIAL</div></div>
+      <div class="grow"><div class="ic"><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="7" r="4" fill="#fff"/><path d="M4 18 Q10 12 16 18 Z" fill="#fff"/></svg></div><div class="tx"><h3>11. New York — UN: famine risk in three nations</h3><p>Guterres warns of famine in three nations; a $2.8bn aid gap.</p></div><div class="tg">OFFICIAL</div></div>
+      <div class="grow"><div class="ic"><svg width="20" height="20" viewBox="0 0 20 20"><polygon points="10,2 18,16 2,16" fill="none" stroke="#fff" stroke-width="2"/><rect x="9" y="8" width="2" height="4" fill="#fff"/></svg></div><div class="tx"><h3>12. Beijing — China flies patrols near Japan</h3><p>Combat patrols over the East China Sea after a 35-hour stand-off.</p></div><div class="tg">REPORTED</div></div>
+      <div class="grow"><div class="ic"><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="6" fill="none" stroke="#fff" stroke-width="2"/><circle cx="10" cy="10" r="2" fill="#fff"/></svg></div><div class="tx"><h3>13. Washington — China tested space weapon</h3><p>China tested a space-based weapon in low-Earth orbit in October.</p></div><div class="tg">OFFICIAL</div></div>
+      <div class="grow"><div class="ic"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M11 2 L5 11 L9 11 L8 18 L15 8 L11 8 Z" fill="#ffd76a"/></svg></div><div class="tx"><h3>14. Markets — Bitcoin −10%, gold tops $3,700</h3><p>Crypto slumps on a post-quantum call; gold rallies on jobs data.</p></div><div class="tg">REPORTED</div></div>
+      <div class="grow"><div class="ic"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M4 14 Q7 6 10 12 Q13 4 16 12" stroke="#fff" stroke-width="2" fill="none"/><circle cx="10" cy="12" r="1.6" fill="#fff"/></svg></div><div class="tx"><h3>15. Music — Bad Bunny tops Wrapped again</h3><p>Spotify names Bad Bunny its most-streamed artist a fifth time.</p></div><div class="tg">OFFICIAL</div></div>
+    </div>
+  </div>
+
+  <div class="sect">WHERE IT HAPPENED <span>— 12 PLACES, NUMBERED</span></div>
+  <div class="mapwrap">
+    <svg viewBox="0 0 1000 130" preserveAspectRatio="none">
+      <rect width="1000" height="130" fill="#cfe0e8"/>
+      <g fill="#e3d3a4" stroke="#b39f6e" stroke-width="1">
+        <path d="M52,22 L150,8 L214,16 L236,44 L206,62 L176,52 L152,72 L122,80 L92,62 L56,46 Z"/>
+        <path d="M212,78 L252,72 L278,92 L262,122 L236,120 L216,96 Z"/>
+        <path d="M468,46 L542,38 L578,56 L562,96 L522,122 L490,102 L464,72 Z"/>
+        <path d="M598,16 L852,8 L952,26 L962,56 L882,72 L800,60 L722,76 L642,62 L598,42 Z"/>
+        <path d="M828,96 L902,90 L922,110 L862,124 L834,112 Z"/>
+      </g>
+      <g font-family="DejaVu Sans, sans-serif" font-size="9" fill="#7a6a45" font-weight="bold">
+        <text x="96" y="30">N. AMERICA</text><text x="222" y="102">S. AMERICA</text>
+        <text x="492" y="58">AFRICA</text><text x="760" y="30">ASIA</text><text x="852" y="102">AUSTRALIA</text>
+      </g>
+      <g font-family="DejaVu Sans, sans-serif" font-size="10" font-weight="bold" text-anchor="middle">
+        <g><circle cx="700" cy="32" r="8" fill="#8b1a1a"/><text x="700" y="35.5" fill="#fff">1</text></g>
+        <g><circle cx="642" cy="58" r="8" fill="#8b1a1a"/><text x="642" y="61.5" fill="#fff">2</text></g>
+        <g><circle cx="668" cy="48" r="8" fill="#8b1a1a"/><text x="668" y="51.5" fill="#fff">3</text></g>
+        <g><circle cx="848" cy="40" r="8" fill="#8b1a1a"/><text x="848" y="43.5" fill="#fff">4</text></g>
+        <g><circle cx="772" cy="54" r="8" fill="#8b1a1a"/><text x="772" y="57.5" fill="#fff">5</text></g>
+        <g><circle cx="906" cy="102" r="8" fill="#8b1a1a"/><text x="906" y="105.5" fill="#fff">6</text></g>
+        <g><circle cx="872" cy="112" r="8" fill="#8b1a1a"/><text x="872" y="115.5" fill="#fff">7</text></g>
+        <g><circle cx="152" cy="46" r="8" fill="#8b1a1a"/><text x="152" y="49.5" fill="#fff">8</text></g>
+        <g><circle cx="122" cy="62" r="8" fill="#8b1a1a"/><text x="122" y="65.5" fill="#fff">9</text></g>
+        <g><circle cx="216" cy="64" r="8" fill="#8b1a1a"/><text x="216" y="67.5" fill="#fff">10</text></g>
+        <g><circle cx="432" cy="64" r="8" fill="#8b1a1a"/><text x="432" y="67.5" fill="#fff">11</text></g>
+        <g><circle cx="458" cy="56" r="8" fill="#8b1a1a"/><text x="458" y="59.5" fill="#fff">12</text></g>
+      </g>
+    </svg>
+    <div class="mapcap"><b>1</b> Kyiv · <b>2</b> Riyadh · <b>3</b> Tehran · <b>4</b> Beijing · <b>5</b> Kathmandu · <b>6</b> Port Moresby · <b>7</b> Canberra · <b>8</b> Washington · <b>9</b> Austin · <b>10</b> Port-au-Prince · <b>11</b> Praia · <b>12</b> Nouakchott</div>
+  </div>
+
+  <div class="sect">AND ALSO <span>— STORIES 16–50</span></div>
+  <div class="list">
+    <div class="lcol">
+      <div><b>16.</b> Russian petrol output falls 24% — Moscow</div>
+      <div><b>17.</b> UAE quits Sudan peace group — Abu Dhabi</div>
+      <div><b>18.</b> US defines ultra-processed foods — Washington</div>
+      <div><b>19.</b> Kim&rsquo;s state visit to Beijing — Beijing</div>
+      <div><b>20.</b> Google launches Gemini 4 Live — California</div>
+      <div><b>21.</b> Salesforce shares fall 10% — San Francisco</div>
+      <div><b>22.</b> Canada export permits offline — Ottawa</div>
+      <div><b>23.</b> UK probes AI attack on pensions — London</div>
+      <div><b>24.</b> CISA orders patch of server flaw — Washington</div>
+      <div><b>25.</b> Supreme Court split on weapons bans — D.C.</div>
+      <div><b>26.</b> Brent $92.11, WTI $86.60 — London</div>
+      <div><b>27.</b> Gaza storm floods 20,000 shelters — Gaza</div>
+    </div>
+    <div class="lcol">
+      <div><b>28.</b> Trump opens Syria to US military aid — D.C.</div>
+      <div><b>29.</b> Germany eyes Georgia deport transit — Berlin</div>
+      <div><b>30.</b> UK sanctions target Russia in space — London</div>
+      <div><b>31.</b> Norway party ousts Nobel chair — Oslo</div>
+      <div><b>32.</b> Germany readies &euro;6.7bn space package — Berlin</div>
+      <div><b>33.</b> Moscow fines Valve $72,000 — Moscow</div>
+      <div><b>34.</b> Putin meets Sharif in Moscow — Moscow</div>
+      <div><b>35.</b> Tesla AGM opens in Austin — Austin</div>
+      <div><b>36.</b> Levee breach washes out road — Camarillo</div>
+      <div><b>37.</b> Baghdad agrees oil revenues deal — Baghdad</div>
+      <div><b>38.</b> Israel formation clock ticks — Jerusalem</div>
+      <div><b>39.</b> China AI labs race to distil Gemini — Beijing</div>
+    </div>
+    <div class="lcol">
+      <div><b>40.</b> India markets fall; Sensex −263 — Mumbai</div>
+      <div><b>41.</b> Papua violence leaves 17 dead — Papua</div>
+      <div><b>42.</b> M5.3 quake shakes Queensland — Mackay</div>
+      <div><b>43.</b> Australia braces for heatwave — Sydney</div>
+      <div><b>44.</b> Neves re-elected in Cape Verde, 64% — Praia</div>
+      <div><b>45.</b> Gambia confirms five candidates — Banjul</div>
+      <div><b>46.</b> Benin votes after coup shock — Porto-Novo</div>
+      <div><b>47.</b> Mali, Burkina Faso, Niger quit ICC — Bamako</div>
+      <div><b>48.</b> DR Congo: 350+ civilians killed — Goma</div>
+      <div><b>49.</b> Haiti deploys Salvadoran troops — P.-au-P.</div>
+      <div><b>50.</b> Lula likely keeps Vieira as FM — Brasília</div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div class="dc"><b>DATE CHECK</b> &nbsp; Every story above was first reported on Thursday 3 December 2026. Older news is excluded: House passed the Epstein bill 419–4 on 1 Dec · NSA post-quantum warning on 2 Dec · 23 dormant black holes announced 2 Dec · California storm deaths 1–2 Dec · Gambia votes 5 Dec.</div>
+    <div class="src">Sources: Reuters · AP · BBC · The Guardian · Washington Post · PBS · NYT · ABC News · Al Jazeera · SCMP · Bloomberg · Moscow Times · NDR/WDR/SZ · UN News · NASA/JPL · CISA · Newsquawk · TradingView/Moneycontrol · Longbridge · The Hindu BusinessLine · Spotify · 10things.news · stovall.report · meskerem.net · intelligenceoriginal.com · joyofgreen.eu · UBStandard · The African Spectator · slowenglish.fm. &nbsp; OFFICIAL = announced by the authority · REPORTED = two or more outlets · CLAIM = one side&rsquo;s claim.</div>
+  </div>
+
+</div>
+</body>
+</html>
